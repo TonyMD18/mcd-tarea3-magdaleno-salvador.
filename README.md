@@ -1,39 +1,39 @@
-# Unit Testing para Ciencia de Datos — Tarea 3
+# Unit Testing para Ciencia de Datos: Tarea 3
 
-Proyecto mínimo con dos clases de utilidades y sus esqueletos de pruebas.
+**Autor:** Salvador Magdaleno
+
+Pruebas unitarias para dos clases de utilidades: `MetricsUtils` (NumPy) y `FeatureEncoder` (pandas).
 
 ## Estructura
 
-- `src/metrics_utils.py` — `MetricsUtils`: `rmse`, `mae`, `accuracy`, `confusion_matrix` (NumPy).
-- `src/feature_encoder.py` — `FeatureEncoder`: `one_hot`, `label_encode`, `bin_numeric` (pandas).
-- `src/mutants/metrics_utils_m1.py` — copia de `MetricsUtils` con **un bug plantado** (no editar).
-- `tests/test_metrics_utils.py` — 2 tests de ejemplo + 7 a completar.
-- `tests/test_feature_encoder.py` — 2 tests de ejemplo + 7 a completar.
+- `src/metrics_utils.py`: métricas de regresión y clasificación.
+- `src/feature_encoder.py`: codificación de categorías y agrupación por intervalos.
+- `src/mutants/metrics_utils_m1.py`: versión con un error introducido a propósito. No editar.
+- `tests/test_metrics_utils.py`: 9 pruebas de métricas.
+- `tests/test_feature_encoder.py`: 9 pruebas de codificación.
 
-## Instalación
+## Instalación en macOS
 
-```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-## Ejecutar las pruebas (siempre desde la raíz del repositorio)
+Desde la raíz del repositorio:
 
 ```bash
-python -m unittest discover -v          # todos los tests
-python -m unittest tests.test_metrics_utils -v   # un archivo
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
 ```
 
-Los tests pendientes fallan con `TODO: implementar este test` hasta que los complete.
+## Ejecutar las pruebas
+
+```bash
+./.venv/bin/python -m unittest discover -v
+```
+
+En modo normal, las **18 pruebas pasan**.
 
 ## Prueba de mutación
 
 ```bash
-# Windows (PowerShell):  $env:MCD_MUTANT="1"; python -m unittest tests.test_metrics_utils
-# macOS/Linux:
-MCD_MUTANT=1 python -m unittest tests.test_metrics_utils
+MCD_MUTANT=1 ./.venv/bin/python -m unittest tests.test_metrics_utils -v
 ```
 
-Con la variable `MCD_MUTANT=1` la suite corre contra la versión con bug.
-Una suite correcta hace que **al menos un test falle** en este modo.
+- **Prueba que falló:** `test_mae_basic_case`. Esperaba `1.0`, pero el mutante devolvió aproximadamente `0.333333`.
+- **Error detectado:** `mae` usa `np.mean(a - b)` sin aplicar `np.abs` a cada diferencia antes de promediarla. Por eso las diferencias positivas y negativas se compensan.
